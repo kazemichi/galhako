@@ -142,11 +142,12 @@ def merge_diff():
 
         # 保留 ev/子目录 的相对结构，并逐层创建输出目录
         out_file = DIFF_OUT_DIR / bmp_file.relative_to(EV_DIR)
+        out_file = out_file.with_suffix('.png')
         out_file.parent.mkdir(parents=True, exist_ok=True)
 
         with Image.open(base_bmp) as bg, Image.open(bmp_file) as diff:
             bg.paste(diff, coord, mask=diff)
-            bg.save(out_file)
+            bg.save(out_file, format='PNG', optimize=True)
         print(f'✅ 已合并 {gyu_file.name} -> {out_file}')
 
 
