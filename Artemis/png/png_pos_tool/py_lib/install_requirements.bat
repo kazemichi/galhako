@@ -1,0 +1,1 @@
+pip install pypng pngmeta --target=.\libs --upgrade
